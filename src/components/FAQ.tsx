@@ -64,6 +64,7 @@ function FAQItem({ faq, index, isOpen, onToggle }: {
     >
       <button
         onClick={onToggle}
+        aria-expanded={isOpen}
         className="w-full py-6 flex items-center justify-between text-left group"
       >
         <span className="font-semibold text-ink-dark group-hover:text-accent-violet transition-colors pr-8">
@@ -106,7 +107,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative py-24 bg-surface-light overflow-hidden">
+    <section id="faq" className="relative py-24 bg-surface-light overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left: Image + Info */}

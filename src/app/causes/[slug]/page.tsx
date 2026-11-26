@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useParams } from "next/navigation";
 import { motion } from "motion/react";
 import Link from "next/link";
@@ -71,6 +72,43 @@ const getUpdates = (category: string) => {
 export default function CauseDetailPage() {
   const params = useParams();
   const cause = causes.find(c => c.slug === params.slug);
+  const [amount, setAmount] = useState<number>(50);
+  const [step, setStep] = useState<"choose" | "form" | "sent">("choose");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleRequest = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!cause) return;
+    setError(null);
+    setSending(true);
+    const f = Object.fromEntries(new FormData(e.currentTarget).entries());
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: f.firstName,
+          lastName: f.lastName,
+          email: f.email,
+          phone: f.phone,
+          website: f.website,
+          subject: "donation",
+          message: `Donation request: EUR ${amount} for "${cause.title}". Please contact me to complete the donation.`,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || "Something went wrong. Please try again.");
+        return;
+      }
+      setStep("sent");
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
+  };
 
   if (!cause) {
     return (
@@ -259,21 +297,99 @@ export default function CauseDetailPage() {
                 </div>
               </div>
 
-              {/* Quick donate */}
-              <h3 className="font-bold text-ink-dark text-sm mb-3">Choose an amount</h3>
-              <div className="grid grid-cols-3 gap-2 mb-4">
-                {[25, 50, 100].map(amount => (
+              {/* Quick donate : le don passe d'abord par une discussion avec l'équipe */}
+              {step !== "sent" ? (
+                <>
+                  <h3 className="font-bold text-ink-dark text-sm mb-3">Choose an amount</h3>
+                  <div className="grid grid-cols-3 gap-2 mb-4" role="group" aria-label="Donation amount">
+                    {[25, 50, 100].map(value => (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={amount === value}
+                        onClick={() => setAmount(value)}
+                        className={`py-2.5 rounded-xl font-bold text-sm border transition-all ${
+                          amount === value
+                            ? "border-accent-cyan bg-accent-cyan/10 text-accent-cyan"
+                            : "bg-surface-muted text-ink-base border-surface-border hover:border-accent-cyan hover:bg-accent-cyan/10 hover:text-accent-cyan"
+                        }`}
+                      >
+                        €{value}
+                      </button>
+                    ))}
+                  </div>
+
+                  {step === "choose" ? (
+                    <button
+                      type="button"
+                      onClick={() => setStep("form")}
+                      className="w-full py-3.5 bg-gradient-to-r from-accent-cyan to-accent-violet text-white font-bold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all"
+                    >
+                      Donate €{amount}
+                    </button>
+                  ) : (
+                    <form onSubmit={handleRequest} className="space-y-3">
+                      <p className="text-sm text-ink-muted">
+                        Leave your details: our team will contact you to complete your donation.
+                      </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label htmlFor="req-first" className="sr-only">First name</label>
+                          <input id="req-first" name="firstName" required placeholder="First name" autoComplete="given-name"
+                            className="w-full px-3 py-2.5 bg-surface-muted border border-surface-border rounded-xl text-sm text-ink-dark placeholder-ink-light outline-none focus:border-accent-cyan focus:ring-2 focus:ring-accent-cyan/20" />
+                        </div>
+                        <div>
+                          <label htmlFor="req-last" className="sr-only">Last name</label>
+                          <input id="req-last" name="lastName" required placeholder="Last name" autoComplete="family-name"
+                            className="w-full px-3 py-2.5 bg-surface-muted border border-surface-border rounded-xl text-sm text-ink-dark placeholder-ink-light outline-none focus:border-accent-cyan focus:ring-2 focus:ring-accent-cyan/20" />
+                        </div>
+                      </div>
+                      <label htmlFor="req-email" className="sr-only">Email</label>
+                      <input id="req-email" name="email" type="email" required placeholder="Email" autoComplete="email"
+                        className="w-full px-3 py-2.5 bg-surface-muted border border-surface-border rounded-xl text-sm text-ink-dark placeholder-ink-light outline-none focus:border-accent-cyan focus:ring-2 focus:ring-accent-cyan/20" />
+                      <label htmlFor="req-phone" className="sr-only">Phone (optional)</label>
+                      <input id="req-phone" name="phone" type="tel" placeholder="Phone (optional)" autoComplete="tel"
+                        className="w-full px-3 py-2.5 bg-surface-muted border border-surface-border rounded-xl text-sm text-ink-dark placeholder-ink-light outline-none focus:border-accent-cyan focus:ring-2 focus:ring-accent-cyan/20" />
+                      {/* Champ piège anti-spam */}
+                      <div className="hidden" aria-hidden="true">
+                        <label htmlFor="req-website">Website</label>
+                        <input id="req-website" name="website" tabIndex={-1} autoComplete="off" />
+                      </div>
+                      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+                      <button
+                        type="submit"
+                        disabled={sending}
+                        className="w-full py-3.5 bg-gradient-to-r from-accent-cyan to-accent-violet text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-60"
+                      >
+                        {sending ? "Sending..." : `Request to donate €${amount}`}
+                      </button>
+                    </form>
+                  )}
+                </>
+              ) : (
+                <motion.div
+                  role="status"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4 }}
+                  className="text-center py-4"
+                >
+                  <div className="inline-block -rotate-6 border-4 border-accent-violet/70 rounded-xl px-5 py-1 mb-3">
+                    <span className="font-display text-3xl font-bold text-gradient tracking-widest">MERCI</span>
+                  </div>
+                  <p className="font-bold text-ink-dark">Thank you, your request was sent</p>
+                  <p className="text-sm text-ink-muted mt-1">
+                    Our team will contact you soon to complete your €{amount} donation to {cause.title}.
+                  </p>
                   <button
-                    key={amount}
-                    className="py-2.5 rounded-xl font-bold text-sm bg-surface-muted text-ink-base border border-surface-border hover:border-accent-cyan hover:bg-accent-cyan/10 hover:text-accent-cyan transition-all"
+                    type="button"
+                    onClick={() => setStep("choose")}
+                    className="mt-4 text-sm text-accent-cyan font-semibold hover:underline"
                   >
-                    €{amount}
+                    Make another request
                   </button>
-                ))}
-              </div>
-              <button className="w-full py-3.5 bg-gradient-to-r from-accent-cyan to-accent-violet text-white font-bold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all">
-                Donate Now
-              </button>
+                </motion.div>
+              )}
 
               {/* Trust badges */}
               <div className="mt-5 flex justify-center gap-6 text-xs text-ink-light">

@@ -18,7 +18,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-surface-white/90 backdrop-blur-lg border-b border-surface-border">
+    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-surface-white/90 backdrop-blur-lg border-b border-surface-border">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="font-display text-2xl font-bold">
@@ -56,6 +56,8 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
           className="md:hidden text-ink-dark p-2"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

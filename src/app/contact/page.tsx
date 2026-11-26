@@ -39,10 +39,33 @@ const contactInfo = [
 export default function ContactPage() {
   const [focused, setFocused] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError(null);
+    setSending(true);
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || "Something went wrong. Please try again.");
+        return;
+      }
+      form.reset();
+      setSubmitted(true);
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -162,7 +185,7 @@ export default function ContactPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="font-semibold text-ink-dark mb-2">Message Sent!</h3>
+                  <h3 className="font-semibold text-ink-dark mb-2" role="status">Message Sent!</h3>
                   <p className="text-ink-muted mb-6">We'll get back to you within 24 hours.</p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -175,8 +198,8 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-ink-base mb-2">First Name</label>
-                      <input
+                      <label htmlFor="contact-first" className="block text-sm font-medium text-ink-base mb-2">First Name</label>
+                      <input id="contact-first" name="firstName"
                         type="text"
                         required
                         onFocus={() => setFocused("first")}
@@ -188,8 +211,8 @@ export default function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-ink-base mb-2">Last Name</label>
-                      <input
+                      <label htmlFor="contact-last" className="block text-sm font-medium text-ink-base mb-2">Last Name</label>
+                      <input id="contact-last" name="lastName"
                         type="text"
                         required
                         onFocus={() => setFocused("last")}
@@ -203,8 +226,8 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-ink-base mb-2">Email</label>
-                    <input
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-ink-base mb-2">Email</label>
+                    <input id="contact-email" name="email"
                       type="email"
                       required
                       onFocus={() => setFocused("email")}
@@ -217,8 +240,8 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-ink-base mb-2">Subject</label>
-                    <select
+                    <label htmlFor="contact-subject" className="block text-sm font-medium text-ink-base mb-2">Subject</label>
+                    <select id="contact-subject" name="subject"
                       onFocus={() => setFocused("subject")}
                       onBlur={() => setFocused(null)}
                       className={`w-full px-4 py-3 bg-surface-muted border rounded-xl text-ink-dark outline-none transition-all ${
@@ -235,8 +258,8 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-ink-base mb-2">Message</label>
-                    <textarea
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-ink-base mb-2">Message</label>
+                    <textarea id="contact-message" name="message"
                       required
                       rows={4}
                       onFocus={() => setFocused("message")}
@@ -248,11 +271,24 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  {/* Champ piège anti-spam : invisible pour les humains */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Website</label>
+                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+
+                  {error && (
+                    <p role="alert" className="text-sm text-red-600">
+                      {error}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-4 bg-gradient-to-r from-accent-cyan to-accent-violet text-white font-bold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all"
+                    disabled={sending}
+                    className="w-full py-4 bg-gradient-to-r from-accent-cyan to-accent-violet text-white font-bold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all disabled:opacity-60 disabled:hover:scale-100"
                   >
-                    Send Message
+                    {sending ? "Sending..." : "Send Message"}
                   </button>
                 </form>
               )}
