@@ -55,9 +55,8 @@ export default function TermsPage() {
               </p>
               <ul className="list-disc list-inside text-ink-muted space-y-2 ml-4">
                 <li>Your donation is final and generally non-refundable</li>
-                <li>98% of your donation goes directly to the cause</li>
-                <li>2% covers platform operations and payment processing</li>
-                <li>You will receive a receipt for tax purposes where applicable</li>
+                <li>Before you confirm, we tell you how your donation is used and which fees apply, if any</li>
+                <li>Receipts and tax treatment depend on your country and are explained when we contact you</li>
               </ul>
             </section>
 

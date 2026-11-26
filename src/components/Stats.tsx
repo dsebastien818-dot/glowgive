@@ -4,12 +4,13 @@ import { motion } from "motion/react";
 import { useInView } from "motion/react";
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
+import { platformStats } from "@/lib/data";
 
 const stats = [
-  { value: 50000, suffix: "+", label: "Donations", display: "50K+" },
-  { value: 2500000, prefix: "€", suffix: "", label: "Raised", display: "€2.5M" },
-  { value: 120, suffix: "+", label: "Causes", display: "120+" },
-  { value: 98, suffix: "%", label: "Satisfaction", display: "98%" },
+  { value: platformStats.donors, label: "Donors", display: platformStats.donors.toLocaleString("en-US") },
+  { value: platformStats.raised, label: "Raised", display: "€" + platformStats.raised.toLocaleString("en-US") },
+  { value: platformStats.causes, label: "Causes", display: String(platformStats.causes) },
+  { value: platformStats.categories, label: "Categories", display: String(platformStats.categories) },
 ];
 
 function AnimatedNumber({ target, display }: { target: number; display: string }) {
