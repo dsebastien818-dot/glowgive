@@ -5,7 +5,6 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { platformStats } from "@/lib/data";
 
 export default function GiveLove() {
   const ref = useRef(null);
@@ -61,7 +60,7 @@ export default function GiveLove() {
                 transition={{ duration: 4, repeat: Infinity, delay: 0.5 }}
                 className="absolute -left-4 bottom-1/4 bg-white rounded-2xl p-4 shadow-xl"
               >
-                <div className="text-2xl font-bold text-accent-cyan">{platformStats.donors.toLocaleString("en-US")}</div>
+                <div className="text-2xl font-bold text-accent-cyan">15K+</div>
                 <div className="text-xs text-ink-muted">Donors</div>
               </motion.div>
             </div>

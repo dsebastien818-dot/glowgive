@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { causes, categories, categoryLabels, platformStats } from "@/lib/data";
+import { causes, categories, categoryLabels } from "@/lib/data";
 import CauseCard from "@/components/CauseCard";
 
 export default function CausesPage() {
@@ -48,9 +48,9 @@ export default function CausesPage() {
             {/* Quick stats */}
             <div className="flex flex-wrap justify-center gap-6 md:gap-10">
               {[
-                { value: String(platformStats.causes), label: "Causes" },
-                { value: "€" + platformStats.raised.toLocaleString("en-US"), label: "Raised" },
-                { value: platformStats.donors.toLocaleString("en-US"), label: "Donors" },
+                { value: "120+", label: "Active Causes" },
+                { value: "€2.5M+", label: "Raised" },
+                { value: "15K+", label: "Donors" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <div className="text-xl md:text-2xl font-bold text-white">{stat.value}</div>

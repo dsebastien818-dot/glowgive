@@ -96,12 +96,3 @@ export const categoryLabels: Record<string, string> = {
   animals: "Animals",
   humanitarian: "Humanitarian",
 };
-
-// Chiffres globaux calculés à partir des causes affichées (une seule source de vérité).
-// À remplacer par les vrais chiffres du client dès que les vraies causes sont en ligne.
-export const platformStats = {
-  causes: causes.length,
-  categories: categories.length - 1,
-  raised: causes.reduce((sum, c) => sum + c.raised, 0),
-  donors: causes.reduce((sum, c) => sum + c.donors, 0),
-};

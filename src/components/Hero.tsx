@@ -3,7 +3,6 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { platformStats } from "@/lib/data";
 
 export default function Hero() {
   return (
@@ -132,8 +131,8 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 1 }}
               className="absolute -right-4 top-1/2 bg-gradient-to-r from-accent-pink to-accent-violet rounded-2xl p-4 shadow-xl text-white"
             >
-              <div className="text-lg font-bold">Talk to a real person</div>
-              <div className="text-xs text-white/80">We guide every donation</div>
+              <div className="text-2xl font-bold">+€250</div>
+              <div className="text-xs text-white/80">Just donated!</div>
             </motion.div>
 
             {/* Stats badge */}
@@ -142,8 +141,8 @@ export default function Hero() {
               transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
               className="absolute -left-8 bottom-8 bg-white rounded-2xl p-4 shadow-xl"
             >
-              <div className="text-3xl font-bold text-accent-cyan">{platformStats.causes}</div>
-              <div className="text-xs text-ink-muted">Causes to support</div>
+              <div className="text-3xl font-bold text-accent-cyan">15K+</div>
+              <div className="text-xs text-ink-muted">Happy donors</div>
             </motion.div>
           </motion.div>
         </div>

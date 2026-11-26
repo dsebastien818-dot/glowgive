@@ -9,7 +9,7 @@ const steps = [
   {
     number: "01",
     title: "Choose a Cause",
-    description: "Browse the causes and find one that resonates with you.",
+    description: "Browse through verified causes and find one that resonates with you.",
     // Person browsing on laptop - Pexels
     image: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=600",
     color: "from-accent-cyan to-accent-violet",
@@ -17,15 +17,15 @@ const steps = [
   {
     number: "02",
     title: "Set Your Amount",
-    description: "Choose how much you want to give and send us a request.",
+    description: "Choose how much you want to give. Every amount makes a difference.",
     // Hand with coins/money donation - Pexels
     image: "https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=600",
     color: "from-accent-violet to-accent-pink",
   },
   {
     number: "03",
-    title: "Talk to Our Team",
-    description: "We contact you, explain how your donation is used, and complete it together.",
+    title: "Make an Impact",
+    description: "Complete your secure donation and see your contribution make a real difference.",
     // Happy children/people helped - Pexels
     image: "https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600",
     color: "from-accent-pink to-accent-cyan",

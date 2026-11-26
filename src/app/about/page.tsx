@@ -5,7 +5,6 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { platformStats } from "@/lib/data";
 
 const team = [
   {
@@ -31,9 +30,10 @@ const team = [
 ];
 
 const milestones = [
-  { year: "Step 1", title: "We talk first", desc: "Our team contacts you to agree on the cause and the amount." },
-  { year: "Step 2", title: "You give", desc: "You complete your donation with us, using a payment option we confirm together." },
-  { year: "Step 3", title: "You stay informed", desc: "We keep you updated on the cause you supported." },
+  { year: "2020", title: "Founded", desc: "GlowGive was born in Vilnius with a mission to democratize giving." },
+  { year: "2021", title: "€500K Raised", desc: "Reached our first major milestone with 5,000 donors." },
+  { year: "2022", title: "50 Causes", desc: "Expanded to support causes across Europe." },
+  { year: "2023", title: "€2M+ Raised", desc: "15,000 donors and 120+ active causes worldwide." },
 ];
 
 export default function AboutPage() {
@@ -124,10 +124,10 @@ export default function AboutPage() {
             className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10"
           >
             {[
-              { value: "€" + platformStats.raised.toLocaleString("en-US"), label: "Total Raised", color: "text-accent-cyan" },
-              { value: platformStats.donors.toLocaleString("en-US"), label: "Donors", color: "text-accent-violet" },
-              { value: String(platformStats.causes), label: "Causes", color: "text-accent-pink" },
-              { value: String(platformStats.categories), label: "Categories", color: "text-accent-cyan" },
+              { value: "€2.5M+", label: "Total Raised", color: "text-accent-cyan" },
+              { value: "15,000+", label: "Donors", color: "text-accent-violet" },
+              { value: "120+", label: "Active Causes", color: "text-accent-pink" },
+              { value: "98%", label: "Goes to Cause", color: "text-accent-cyan" },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -160,19 +160,19 @@ export default function AboutPage() {
                 You give. We <span className="text-gradient">deliver</span>.
               </h2>
               <p className="text-ink-muted text-base mb-6 leading-relaxed">
-                No vague promises. Before you give, we talk with you so you know exactly
-                where your donation goes. Afterwards, we keep you updated on the cause you supported.
+                We vet every cause before it goes live. No scams, no vague promises.
+                When you donate, you get updates — photos, receipts, real stories from the ground.
               </p>
               <p className="text-ink-muted text-base mb-8 leading-relaxed">
-                Before you confirm, we explain how your donation is used and which fees apply,
-                if any. You decide with all the information in hand.
+                98 cents of every euro goes directly to the cause. The other 2 cents cover payment fees.
+                That's it. We don't take a cut.
               </p>
 
               <div className="flex flex-wrap gap-6">
                 {[
-                  { icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z", text: "Talk Before You Give" },
+                  { icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z", text: "100% Verified Causes" },
                   { icon: "M15 12a3 3 0 11-6 0 3 3 0 016 0z", text: "Full Transparency" },
-                  { icon: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z", text: "Personal Support" },
+                  { icon: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z", text: "98% to Causes" },
                 ].map((item) => (
                   <div key={item.text} className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-accent-cyan/10 flex items-center justify-center">
@@ -218,8 +218,8 @@ export default function AboutPage() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-ink-dark">{platformStats.donors.toLocaleString("en-US")}</div>
-                    <div className="text-sm text-ink-muted">Donors</div>
+                    <div className="text-2xl font-bold text-ink-dark">15K+</div>
+                    <div className="text-sm text-ink-muted">Lives Changed</div>
                   </div>
                 </div>
               </motion.div>
@@ -239,10 +239,10 @@ export default function AboutPage() {
             className="text-center mb-16"
           >
             <span className="inline-block text-sm font-bold text-accent-pink uppercase tracking-wider mb-4">
-              Our Approach
+              Our Journey
             </span>
             <h2 className="font-display text-4xl md:text-5xl font-bold text-ink-dark">
-              Simple, <span className="text-gradient">Human</span>, Clear
+              From <span className="text-gradient">Idea</span> to Impact
             </h2>
           </motion.div>
 

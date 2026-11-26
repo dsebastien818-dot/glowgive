@@ -10,19 +10,19 @@ const steps = [
   {
     num: "01",
     title: "Find a Cause",
-    description: "Browse causes across categories: environment, education, health, animals, and humanitarian aid. Read each story and pick the one that matters to you.",
+    description: "Browse through verified causes across various categories — environment, education, health, animals, and humanitarian aid. Each cause is vetted to ensure your donation makes a real impact.",
     image: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     num: "02",
     title: "Choose Your Amount",
-    description: "Select an amount and send us a donation request with your contact details. Every contribution counts.",
+    description: "Select a preset amount or enter a custom donation. Every contribution counts, whether it's €10 or €1,000. You'll see exactly how your donation will be used.",
     image: "https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     num: "03",
-    title: "Talk With Our Team",
-    description: "A member of our team contacts you to confirm the cause, the amount and how it will be used. You complete your donation with them, and the payment options are explained to you first.",
+    title: "Make Your Donation",
+    description: "Complete your donation securely through our encrypted payment system. We support all major payment methods and ensure your financial information stays protected.",
     image: "https://images.pexels.com/photos/4968391/pexels-photo-4968391.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {

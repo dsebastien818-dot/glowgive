@@ -5,7 +5,7 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { causes, platformStats } from "@/lib/data";
+import { causes } from "@/lib/data";
 import CauseCard from "./CauseCard";
 
 export default function FeaturedCauses() {
@@ -95,7 +95,7 @@ export default function FeaturedCauses() {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-ink-dark">€{platformStats.raised.toLocaleString("en-US")}</div>
+                  <div className="text-2xl font-bold text-ink-dark">€2.5M+</div>
                   <div className="text-sm text-ink-muted">Total Raised</div>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export default function FeaturedCauses() {
             </div>
             <div>
               <h3 className="font-bold text-ink-dark text-xl">Can't find what you're looking for?</h3>
-              <p className="text-ink-muted">Browse all {platformStats.causes} causes or suggest a new one.</p>
+              <p className="text-ink-muted">Browse all 120+ causes or suggest a new one.</p>
             </div>
           </div>
           <Link

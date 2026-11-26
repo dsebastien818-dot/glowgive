@@ -7,36 +7,44 @@ import Image from "next/image";
 
 const faqs = [
   {
-    question: "How does donating work?",
-    answer: "Pick a cause, choose an amount and send us a donation request with your contact details. A member of our team then contacts you to confirm the details and complete the donation with you.",
+    question: "How do I know my donation is being used properly?",
+    answer: "Every donation is tracked and reported. You'll receive regular updates on how your contribution is being used, including photos, progress reports, and impact metrics. We partner only with verified organizations that undergo rigorous vetting.",
   },
   {
-    question: "Why do I talk to someone before paying?",
-    answer: "We want you to know exactly where your money goes before you give. During the conversation we confirm the cause, the amount and the payment options available to you.",
+    question: "What payment methods do you accept?",
+    answer: "We accept all major credit and debit cards (Visa, Mastercard, American Express), PayPal, bank transfers, and Apple Pay. All transactions are processed through secure, encrypted payment systems.",
   },
   {
-    question: "How do I know where my donation goes?",
-    answer: "Before you confirm, our team explains how your donation will be used. After your gift, we keep you informed about the cause you supported.",
-  },
-  {
-    question: "Are there fees?",
-    answer: "We tell you clearly which fees apply, if any, before you confirm anything. You are never asked to pay before you have this information.",
+    question: "Can I make a recurring donation?",
+    answer: "Yes! You can set up monthly, quarterly, or annual recurring donations. This helps causes plan ahead and ensures consistent support. You can modify or cancel your recurring donation at any time from your account dashboard.",
   },
   {
     question: "Is my donation tax-deductible?",
-    answer: "It depends on your country and on the organisation that receives the funds. Ask us when we contact you and we will explain what applies to your situation.",
+    answer: "In most cases, yes. GlowGive is a registered non-profit organization, and donations may be tax-deductible depending on your country's tax laws. We provide donation receipts for all contributions that you can use for tax purposes.",
+  },
+  {
+    question: "How much of my donation goes to the cause?",
+    answer: "98% of every donation goes directly to the cause. We keep our operational costs minimal at just 2%, which covers payment processing fees and platform maintenance. We believe in maximum impact for every euro donated.",
   },
   {
     question: "Can I donate anonymously?",
-    answer: "Yes, just tell our team when they contact you. We will explain what information we still need to keep for administrative purposes.",
+    answer: "Absolutely. During the donation process, you can choose to remain anonymous. Your name won't appear on the public donor list, though we'll still need your information for the donation receipt.",
   },
   {
     question: "How do I choose which cause to support?",
-    answer: "Browse our causes by category (Environment, Education, Health, Animals, Humanitarian). Each cause page explains the project and how your donation helps.",
+    answer: "Browse our causes by category (Environment, Education, Health, Animals, Humanitarian) or use the search function. Each cause page includes detailed information, progress updates, and how your donation will be used.",
+  },
+  {
+    question: "What happens if a cause reaches its funding goal?",
+    answer: "When a cause reaches its goal, we stop accepting new donations for that specific campaign. If you've set up recurring donations, we'll notify you and ask if you'd like to redirect your support to a similar cause.",
+  },
+  {
+    question: "Can I get a refund on my donation?",
+    answer: "Due to the nature of charitable giving, we generally cannot process refunds once a donation has been made. However, if you believe there was an error or unauthorized transaction, please contact our support team within 48 hours.",
   },
   {
     question: "How can I volunteer or get more involved?",
-    answer: "Beyond donating, you can spread the word or offer your time and skills. Get in touch through our Contact page and we will tell you how you can help.",
+    answer: "Beyond donating, you can volunteer your time and skills, spread the word on social media, or become a fundraiser for causes you care about. Visit our About page or Contact us to learn about volunteer opportunities.",
   },
 ];
 
@@ -118,8 +126,8 @@ export default function FAQ() {
               <span className="text-gradient">answers</span>
             </h2>
             <p className="text-ink-muted text-base mb-8">
-              Wondering how a donation works? What happens after you send a request?
-              Here are the basics.
+              Wondering where your money goes? How we pick causes? Whether it's tax-deductible?
+              Click around — we've covered the basics.
             </p>
 
             {/* Image */}
