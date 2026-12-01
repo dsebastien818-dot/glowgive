@@ -100,8 +100,8 @@ export default function CookiesPage() {
               <h2 className="text-xl font-bold text-ink-dark mb-4">Contact Us</h2>
               <p className="text-ink-muted leading-relaxed">
                 Questions about our cookie practices? Contact us at{" "}
-                <a href="mailto:privacy@glowgive.lt" className="text-accent-violet hover:underline">
-                  privacy@glowgive.lt
+                <a href="mailto:hello@glowgivehelp.org" className="text-accent-violet hover:underline">
+                  hello@glowgivehelp.org
                 </a>
               </p>
             </section>

@@ -93,8 +93,8 @@ export default function TermsPage() {
               <h2 className="text-xl font-bold text-ink-dark mb-4">8. Contact</h2>
               <p className="text-ink-muted leading-relaxed">
                 For questions about these terms, contact us at{" "}
-                <a href="mailto:legal@glowgive.lt" className="text-accent-violet hover:underline">
-                  legal@glowgive.lt
+                <a href="mailto:hello@glowgivehelp.org" className="text-accent-violet hover:underline">
+                  hello@glowgivehelp.org
                 </a>
               </p>
             </section>

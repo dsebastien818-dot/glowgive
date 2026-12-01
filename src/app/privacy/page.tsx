@@ -87,8 +87,8 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-bold text-ink-dark mb-4">6. Contact Us</h2>
               <p className="text-ink-muted leading-relaxed">
                 If you have questions about this policy or your data, contact us at{" "}
-                <a href="mailto:privacy@glowgive.lt" className="text-accent-violet hover:underline">
-                  privacy@glowgive.lt
+                <a href="mailto:hello@glowgivehelp.org" className="text-accent-violet hover:underline">
+                  hello@glowgivehelp.org
                 </a>
               </p>
             </section>
