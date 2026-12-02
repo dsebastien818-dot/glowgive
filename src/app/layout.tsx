@@ -1,10 +1,44 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import MotionProvider from "@/components/MotionProvider";
+import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://glowgivehelp.org";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GlowGive",
+      url: siteUrl,
+      logo: `${siteUrl}/icon.svg`,
+      email: "hello@glowgivehelp.org",
+      description:
+        "GlowGive connects donors with verified charitable causes in education, healthcare, clean water and humanitarian aid.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "GlowGive",
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,6 +58,9 @@ export const metadata: Metadata = {
   },
   description: "GlowGive connects donors with verified charitable causes. 98% of every donation goes directly to those in need. Support education, healthcare, clean water and more.",
   keywords: ["donation platform", "charity", "nonprofit", "donate online", "transparent giving", "verified causes", "help others", "charitable giving", "support education", "healthcare donations"],
+  applicationName: "GlowGive",
+  alternates: { canonical: "./" },
+  formatDetection: { telephone: false },
   authors: [{ name: "GlowGive" }],
   creator: "GlowGive",
   publisher: "GlowGive",
@@ -42,29 +79,18 @@ export const metadata: Metadata = {
     siteName: "GlowGive",
     type: "website",
     locale: "en_US",
+    url: siteUrl,
     title: "GlowGive — Transparent Donation Platform",
     description: "Support verified charitable causes. 98% of your donation goes directly to those in need.",
-    images: [
-      {
-        url: "/images/hero.jpg",
-        width: 1200,
-        height: 630,
-        alt: "GlowGive - Make an Impact",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "GlowGive — Transparent Donation Platform",
     description: "Support verified charitable causes. 98% of your donation goes directly to those in need.",
-    images: ["/images/hero.jpg"],
   },
   icons: {
     icon: "/icon.svg",
     apple: "/icon.svg",
-  },
-  verification: {
-    google: "GOOGLE_VERIFICATION_CODE",
   },
 };
 
@@ -82,10 +108,16 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <MotionProvider>
+          <ScrollProgress />
           <Navbar />
           <main id="main" className="pt-16">{children}</main>
           <Footer />
+          <BackToTop />
           <CookieBanner />
         </MotionProvider>
       </body>

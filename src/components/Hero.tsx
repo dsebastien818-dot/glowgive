@@ -1,14 +1,22 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+    <section ref={ref} className="relative min-h-[90vh] flex items-center overflow-hidden">
       {/* Background image - volunteers helping */}
-      <div className="absolute inset-0">
+      <motion.div style={reduce ? undefined : { y }} className="absolute inset-x-0 -top-[12%] bottom-0">
         <Image
           src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1920"
           alt="Volunteers helping community"
@@ -22,17 +30,17 @@ export default function Hero() {
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-20 right-20 w-96 h-96 bg-accent-pink/40 rounded-full blur-[100px]"
+          className="hidden sm:block absolute top-20 right-20 w-96 h-96 bg-accent-pink/40 rounded-full blur-[100px]"
         />
         <motion.div
           animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.2, 0.4] }}
           transition={{ duration: 10, repeat: Infinity }}
-          className="absolute bottom-20 left-20 w-80 h-80 bg-accent-cyan/40 rounded-full blur-[80px]"
+          className="hidden sm:block absolute bottom-20 left-20 w-80 h-80 bg-accent-cyan/40 rounded-full blur-[80px]"
         />
-      </div>
+      </motion.div>
 
       {/* Content */}
-      <div className="relative max-w-6xl mx-auto px-6 py-20 w-full">
+      <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-40 md:py-20 md:pb-32 w-full">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left: Text */}
           <motion.div
@@ -51,15 +59,31 @@ export default function Hero() {
             </motion.div>
 
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-              Your heart can{" "}
-              <span className="relative">
-                change lives
+              <span className="block overflow-hidden pb-1">
                 <motion.span
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 0.8, delay: 0.5 }}
-                  className="absolute bottom-2 left-0 h-3 bg-accent-pink/50 -z-10"
-                />
+                  className="block"
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, ease }}
+                >
+                  Your heart can
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-2">
+                <motion.span
+                  className="relative isolate inline-block"
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, ease, delay: 0.12 }}
+                >
+                  change lives
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.8, delay: 0.9, ease }}
+                    className="absolute bottom-1 left-0 h-3 w-full origin-left bg-accent-pink/50 -z-10"
+                  />
+                </motion.span>
               </span>
             </h1>
 

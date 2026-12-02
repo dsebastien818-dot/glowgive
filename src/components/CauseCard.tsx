@@ -23,6 +23,7 @@ export default function CauseCard({ cause, index }: { cause: Cause; index: numbe
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
     >
       <Link

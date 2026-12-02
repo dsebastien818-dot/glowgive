@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -16,9 +16,26 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   return (
-    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-surface-white/90 backdrop-blur-lg border-b border-surface-border">
+    <nav aria-label="Main navigation" className={`fixed top-0 left-0 right-0 z-50 bg-surface-white/90 backdrop-blur-lg border-b transition-shadow duration-300 ${scrolled ? "border-surface-border shadow-soft" : "border-transparent"}`}>
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="font-display text-2xl font-bold">
@@ -58,7 +75,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="md:hidden text-ink-dark p-2"
+          className="md:hidden text-ink-dark w-11 h-11 -mr-2 flex items-center justify-center"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             {menuOpen ? (
@@ -71,10 +88,13 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu */}
+      <AnimatePresence>
       {menuOpen && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.2 }}
           className="md:hidden bg-surface-white border-b border-surface-border px-6 py-4"
         >
           {links.map((link) => (
@@ -82,7 +102,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className={`block py-3 text-sm font-medium ${
+              className={`block py-3.5 text-sm font-medium ${
                 pathname === link.href ? "text-accent-cyan" : "text-ink-muted"
               }`}
             >
@@ -98,6 +118,7 @@ export default function Navbar() {
           </Link>
         </motion.div>
       )}
+      </AnimatePresence>
     </nav>
   );
 }
