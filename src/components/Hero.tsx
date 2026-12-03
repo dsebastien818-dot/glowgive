@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { useRef } from "react";
+import { animate, motion, useMotionValue, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -12,6 +12,12 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const heartDraw = useMotionValue(0);
+
+  useEffect(() => {
+    const c = animate(heartDraw, 1, { duration: 2.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] });
+    return () => c.stop();
+  }, [heartDraw]);
 
   return (
     <section ref={ref} className="relative min-h-[90vh] flex items-center overflow-hidden">
@@ -25,6 +31,25 @@ export default function Hero() {
           priority
         />
         {/* Gradient overlay - vivid colors */}
+        {/* Cœur qui se dessine puis bat */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          animate={reduce ? undefined : { scale: [1, 1.05, 1, 1.07, 1] }}
+          transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 0.8, delay: 3, ease: "easeInOut" }}
+          className="absolute -right-[12%] top-[14%] w-[88vw] max-w-[680px] opacity-30 pointer-events-none overflow-visible"
+        >
+          <motion.path
+            d="M16 28.8C5.6 20.4 2 15.2 2 10.4c0-4.4 3.2-7.6 7.2-7.6 2.4 0 4.8 1.2 6.8 3.6 2-2.4 4.4-3.6 6.8-3.6 4 0 7.2 3.2 7.2 7.6 0 4.8-3.6 10-14 18.4z"
+            fill="none"
+            stroke="white"
+            strokeWidth={0.25}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ pathLength: heartDraw }}
+          />
+        </motion.svg>
+
         <div className="absolute inset-0 bg-gradient-to-br from-accent-violet/90 via-accent-cyan/70 to-accent-pink/80" />
         {/* Animated orbs */}
         <motion.div
