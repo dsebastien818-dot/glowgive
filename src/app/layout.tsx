@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Instrument_Sans, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -40,12 +40,12 @@ const jsonLd = {
   ],
 };
 
-const inter = Inter({
+const inter = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-inter",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
 });

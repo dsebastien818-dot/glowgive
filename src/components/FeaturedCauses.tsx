@@ -119,8 +119,8 @@ export default function FeaturedCauses() {
           className="bg-surface-white rounded-3xl p-8 border border-surface-border flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-accent-pink/10 flex items-center justify-center">
-              <svg className="w-8 h-8 text-accent-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-16 h-16 rounded-2xl bg-accent-sun/25 flex items-center justify-center">
+              <svg className="w-8 h-8 text-accent-flame" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
               </svg>
             </div>
@@ -131,7 +131,7 @@ export default function FeaturedCauses() {
           </div>
           <Link
             href="/causes"
-            className="px-8 py-4 bg-accent-pink text-white font-bold rounded-full hover:shadow-lg transition-all whitespace-nowrap"
+            className="px-8 py-4 bg-accent-sun text-ink-dark font-bold rounded-full hover:shadow-lg transition-all whitespace-nowrap"
           >
             Browse All Causes
           </Link>

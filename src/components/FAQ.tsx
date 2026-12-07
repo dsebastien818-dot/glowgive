@@ -148,7 +148,7 @@ export default function FAQ() {
               <p className="text-ink-muted text-sm mb-4">Our support team is here to help you 24/7.</p>
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 text-accent-violet font-semibold hover:text-accent-pink transition-colors"
+                className="inline-flex items-center gap-2 text-accent-violet font-semibold hover:text-accent-flame transition-colors"
               >
                 Contact Support
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

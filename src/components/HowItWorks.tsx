@@ -20,7 +20,7 @@ const steps = [
     description: "Choose how much you want to give. Every amount makes a difference.",
     // Hand with coins/money donation - Pexels
     image: "https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=600",
-    color: "from-accent-violet to-accent-pink",
+    color: "from-accent-violet to-accent-cyan",
   },
   {
     number: "03",
@@ -28,7 +28,7 @@ const steps = [
     description: "Complete your secure donation and see your contribution make a real difference.",
     // Happy children/people helped - Pexels
     image: "https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600",
-    color: "from-accent-pink to-accent-cyan",
+    color: "from-accent-cyan to-accent-violet",
   },
 ];
 

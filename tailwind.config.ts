@@ -12,7 +12,8 @@ const config: Config = {
         accent: {
           cyan: "#06b6d4",
           violet: "#8b5cf6",
-          pink: "#ec4899",
+          sun: "#ffc21a",
+          flame: "#ea580c",
         },
         surface: {
           white: "#ffffff",
@@ -44,6 +45,11 @@ const config: Config = {
         "5xl": ["4.5rem", { lineHeight: "1.05" }],
         "6xl": ["5.5rem", { lineHeight: "1" }],
         "7xl": ["7rem", { lineHeight: "1" }],
+      },
+      borderRadius: {
+        xl: "0.375rem",
+        "2xl": "0.5rem",
+        "3xl": "0.625rem",
       },
       boxShadow: {
         "soft": "0 4px 20px rgba(0, 0, 0, 0.08)",

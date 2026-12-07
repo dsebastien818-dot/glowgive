@@ -24,7 +24,7 @@ export default function CausesPage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-accent-cyan/95 via-accent-violet/90 to-accent-pink/95" />
+          <div className="absolute inset-0 bg-ink-dark/55" />
         </div>
 
         <div className="relative max-w-6xl mx-auto px-6">
@@ -38,7 +38,7 @@ export default function CausesPage() {
               Pick a Cause
             </span>
             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
-              These people need <span className="text-accent-pink">your help</span>
+              These people need <span className="text-accent-flame">your help</span>
             </h1>
             <p className="text-white/90 text-base max-w-2xl mx-auto mb-8">
               Schools without books. Clinics without medicine. Families without clean water.

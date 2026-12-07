@@ -286,7 +286,7 @@ export default function CauseDetailPage() {
                     initial={{ width: 0 }}
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 1.5, delay: 0.3 }}
-                    className="h-full bg-gradient-to-r from-accent-cyan via-accent-violet to-accent-pink rounded-full"
+                    className="h-full bg-accent-violet rounded-full"
                   />
                 </div>
                 <div className="mt-3 flex items-center gap-2 text-sm text-ink-muted">

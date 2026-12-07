@@ -64,7 +64,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/causes"
-            className="px-5 py-2 bg-accent-cyan text-white font-semibold text-sm rounded-full hover:bg-accent-cyan/90 transition-all shadow-sm hover:shadow-accent"
+            className="px-5 py-2 bg-accent-sun text-ink-dark font-bold text-sm rounded-md hover:bg-accent-sun/85 transition-colors"
           >
             Donate
           </Link>
@@ -112,7 +112,7 @@ export default function Navbar() {
           <Link
             href="/causes"
             onClick={() => setMenuOpen(false)}
-            className="block mt-4 py-3 text-center bg-accent-cyan text-white font-semibold text-sm rounded-full"
+            className="block mt-4 py-3 text-center bg-accent-sun text-ink-dark font-bold text-sm rounded-md"
           >
             Donate Now
           </Link>

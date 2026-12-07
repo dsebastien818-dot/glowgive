@@ -74,7 +74,7 @@ export default function Stats() {
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-accent-violet/95 via-accent-cyan/90 to-accent-pink/95" />
+        <div className="absolute inset-0 bg-ink-dark/55" />
       </div>
 
       <div className="relative max-w-5xl mx-auto px-6">

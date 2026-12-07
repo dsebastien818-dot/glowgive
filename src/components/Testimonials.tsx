@@ -164,7 +164,7 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm font-bold text-accent-pink uppercase tracking-wider mb-4">
+          <span className="inline-block text-sm font-bold text-accent-flame uppercase tracking-wider mb-4">
             From Our Donors
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-ink-dark mb-6">

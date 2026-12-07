@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-accent-violet/95 via-accent-cyan/90 to-accent-pink/95" />
+          <div className="absolute inset-0 bg-ink-dark/55" />
         </div>
         <div className="relative max-w-6xl mx-auto px-6">
           <motion.div
@@ -99,7 +99,7 @@ export default function HowItWorksPage() {
             className="text-center max-w-2xl mx-auto"
           >
             <h1 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">
-              It's simpler than <span className="text-accent-pink">you think</span>
+              It's simpler than <span className="text-accent-flame">you think</span>
             </h1>
             <p className="text-white/90 text-base">
               No paperwork. No complicated forms. Pick a cause, choose an amount, done.

@@ -87,7 +87,7 @@ export default function ImpactStory() {
         <div className="relative w-[min(62vw,38vh,380px)] aspect-square">
           <motion.div
             style={{ opacity: glow }}
-            className="absolute inset-[-15%] rounded-full bg-gradient-to-br from-accent-cyan via-accent-violet to-accent-pink blur-3xl"
+            className="absolute inset-[-15%] rounded-full bg-accent-violet blur-3xl"
           />
           <Ripple p={p} start={0.5} />
           <Ripple p={p} start={0.62} />
@@ -96,8 +96,7 @@ export default function ImpactStory() {
             <defs>
               <linearGradient id="story-grad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="50%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#ec4899" />
+                <stop offset="100%" stopColor="#8b5cf6" />
               </linearGradient>
             </defs>
             <motion.path d={HEART} fill="url(#story-grad)" style={{ fillOpacity: fill }} />
@@ -123,7 +122,7 @@ export default function ImpactStory() {
         <div className="w-full max-w-xs h-2 rounded-full bg-surface-border overflow-hidden" aria-hidden="true">
           <motion.div
             style={{ width: bar }}
-            className="h-full rounded-full bg-gradient-to-r from-accent-cyan via-accent-violet to-accent-pink"
+            className="h-full rounded-full bg-accent-violet"
           />
         </div>
 

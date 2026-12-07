@@ -10,9 +10,9 @@ import { categoryLabels } from "@/lib/data";
 const categoryColors: Record<string, string> = {
   environment: "from-green-500/80 to-cyan-500/80",
   education: "from-blue-500/80 to-violet-500/80",
-  health: "from-rose-500/80 to-pink-500/80",
+  health: "from-orange-500/80 to-amber-500/80",
   animals: "from-amber-500/80 to-orange-500/80",
-  humanitarian: "from-violet-500/80 to-pink-500/80",
+  humanitarian: "from-violet-500/80 to-cyan-500/80",
 };
 
 export default function CauseCard({ cause, index }: { cause: Cause; index: number }) {
@@ -70,7 +70,7 @@ export default function CauseCard({ cause, index }: { cause: Cause; index: numbe
                 whileInView={{ width: `${progress}%` }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.3 }}
-                className="h-full bg-gradient-to-r from-accent-cyan via-accent-violet to-accent-pink rounded-full"
+                className="h-full bg-accent-violet rounded-full"
               />
             </div>
           </div>

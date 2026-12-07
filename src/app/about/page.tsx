@@ -54,7 +54,7 @@ export default function AboutPage() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-accent-violet/90 via-accent-cyan/80 to-accent-pink/90" />
+          <div className="absolute inset-0 bg-ink-dark/55" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity }}
@@ -86,7 +86,7 @@ export default function AboutPage() {
                   initial={{ width: 0 }}
                   animate={{ width: "100%" }}
                   transition={{ duration: 0.8, delay: 0.5 }}
-                  className="absolute bottom-2 left-0 h-3 bg-accent-pink/60 -z-10"
+                  className="absolute bottom-2 left-0 h-3 bg-accent-sun/70 -z-10"
                 />
               </span>
             </h1>
@@ -99,7 +99,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/causes"
-                className="px-8 py-4 bg-white text-accent-violet font-bold text-lg rounded-full hover:bg-accent-pink hover:text-white transition-all shadow-xl hover:shadow-2xl hover:scale-105"
+                className="px-8 py-4 bg-white text-accent-violet font-bold text-lg rounded-full hover:bg-accent-sun hover:text-ink-dark transition-all shadow-xl hover:shadow-2xl hover:scale-105"
               >
                 Start Giving Today
               </Link>
@@ -126,7 +126,7 @@ export default function AboutPage() {
             {[
               { value: "€2.5M+", label: "Total Raised", color: "text-accent-cyan" },
               { value: "15,000+", label: "Donors", color: "text-accent-violet" },
-              { value: "120+", label: "Active Causes", color: "text-accent-pink" },
+              { value: "120+", label: "Active Causes", color: "text-accent-flame" },
               { value: "98%", label: "Goes to Cause", color: "text-accent-cyan" },
             ].map((stat, i) => (
               <motion.div
@@ -193,7 +193,7 @@ export default function AboutPage() {
               className="relative"
             >
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-br from-accent-cyan/20 via-accent-violet/20 to-accent-pink/20 rounded-[40px] rotate-3" />
+                <div className="absolute -inset-4 bg-accent-sun/25 rounded-lg rotate-3" />
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                   <Image
                     src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=800"
@@ -212,7 +212,7 @@ export default function AboutPage() {
                 className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-5 shadow-xl"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent-pink to-accent-violet flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-accent-violet flex items-center justify-center">
                     <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
@@ -238,7 +238,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block text-sm font-bold text-accent-pink uppercase tracking-wider mb-4">
+            <span className="inline-block text-sm font-bold text-accent-flame uppercase tracking-wider mb-4">
               Our Journey
             </span>
             <h2 className="font-display text-4xl md:text-5xl font-bold text-ink-dark">
@@ -248,7 +248,7 @@ export default function AboutPage() {
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-accent-cyan via-accent-violet to-accent-pink hidden md:block" />
+            <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-accent-violet hidden md:block" />
 
             <div className="space-y-12">
               {milestones.map((milestone, i) => (
@@ -337,7 +337,7 @@ export default function AboutPage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-accent-pink/95 via-accent-violet/90 to-accent-cyan/95" />
+          <div className="absolute inset-0 bg-ink-dark/55" />
         </div>
 
         <div className="relative max-w-4xl mx-auto px-6 text-center">
@@ -368,7 +368,7 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/causes"
-                className="px-8 py-4 bg-white text-accent-violet font-bold text-lg rounded-full hover:bg-accent-pink hover:text-white transition-all shadow-2xl hover:scale-105"
+                className="px-8 py-4 bg-white text-accent-violet font-bold text-lg rounded-full hover:bg-accent-sun hover:text-ink-dark transition-all shadow-2xl hover:scale-105"
               >
                 Find a Cause
               </Link>

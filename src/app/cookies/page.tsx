@@ -111,7 +111,7 @@ export default function CookiesPage() {
           <div className="mt-8 text-center">
             <Link
               href="/"
-              className="text-accent-violet hover:text-accent-pink transition-colors font-medium"
+              className="text-accent-violet hover:text-accent-flame transition-colors font-medium"
             >
               ← Back to Home
             </Link>

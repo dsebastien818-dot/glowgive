@@ -14,7 +14,7 @@ function Word({ word, p, range }: { word: string; p: MotionValue<number>; range:
       style={{ opacity, y }}
       className={`inline-block mr-[0.28em] ${accent.has(word) ? "text-gradient" : "text-ink-dark"}`}
     >
-      {word}
+      {word}{" "}
     </motion.span>
   );
 }
@@ -30,7 +30,7 @@ export default function MissionReveal() {
         {words.map((w, i) =>
           reduce ? (
             <span key={i} className={`inline-block mr-[0.28em] ${accent.has(w) ? "text-gradient" : "text-ink-dark"}`}>
-              {w}
+              {w}{" "}
             </span>
           ) : (
             <Word key={i} word={w} p={scrollYProgress} range={[i / words.length, (i + 1.5) / words.length]} />
