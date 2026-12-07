@@ -143,17 +143,19 @@ export default function Hero() {
                 />
               </div>
             </div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, rotate: 0 }}
-              animate={{ opacity: 1, scale: 1, rotate: -4 }}
-              transition={{ duration: 0.5, delay: 1.2 }}
-              className="absolute -top-5 -right-4 bg-accent-cyan text-white px-4 py-2 rounded-md font-display font-extrabold text-xl"
-            >
-              +€250 <span className="text-xs font-bold opacity-90">just donated</span>
-            </motion.div>
-            <div className="absolute -bottom-6 -left-6 bg-ink-dark text-white px-5 py-3 rounded-md">
-              <div className="font-display text-3xl font-extrabold text-accent-sun leading-none">15K+</div>
-              <div className="text-xs text-white/80">Happy donors</div>
+            <div className="mt-8 flex items-center gap-4">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 1.2 }}
+                className="bg-accent-cyan text-white px-4 py-2 rounded-md font-display font-extrabold text-xl"
+              >
+                +€250 <span className="text-xs font-bold opacity-90">just donated</span>
+              </motion.div>
+              <div className="bg-ink-dark text-white px-4 py-2 rounded-md">
+                <span className="font-display text-xl font-extrabold text-accent-sun">15K+</span>{" "}
+                <span className="text-xs text-white/80">happy donors</span>
+              </div>
             </div>
           </motion.div>
         </div>
