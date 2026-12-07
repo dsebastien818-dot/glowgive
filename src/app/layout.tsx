@@ -7,6 +7,9 @@ import CookieBanner from "@/components/CookieBanner";
 import MotionProvider from "@/components/MotionProvider";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
+import IntroProvider from "@/components/IntroProvider";
+import IntroCurtain from "@/components/IntroCurtain";
+import Cursor from "@/components/Cursor";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://glowgivehelp.org";
 
@@ -113,12 +116,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <MotionProvider>
+          <IntroProvider>
+          <IntroCurtain />
+          <Cursor />
           <ScrollProgress />
           <Navbar />
           <main id="main" className="pt-16">{children}</main>
           <Footer />
           <BackToTop />
           <CookieBanner />
+          </IntroProvider>
         </MotionProvider>
       </body>
     </html>

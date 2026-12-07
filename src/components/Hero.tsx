@@ -4,6 +4,7 @@ import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransf
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { useIntro } from "./IntroProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const HEART =
@@ -15,24 +16,33 @@ export default function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const heartDraw = useMotionValue(0);
+  const { ready } = useIntro();
 
   useEffect(() => {
+    if (!ready) return;
     const c = animate(heartDraw, 1, { duration: 2.6, delay: 0.4, ease });
     return () => c.stop();
-  }, [heartDraw]);
+  }, [heartDraw, ready]);
 
   return (
     <section ref={ref} className="relative min-h-[92vh] flex items-end overflow-hidden bg-ink-dark">
       {/* Photo nette, sans voile de couleur : seulement un fond sombre pour la lisibilité */}
       <motion.div style={reduce ? undefined : { y }} className="absolute inset-x-0 -top-[12%] bottom-0">
-        <Image
-          src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="Volunteers helping their community"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1.18 }}
+          animate={ready ? { scale: 1 } : undefined}
+          transition={{ duration: 1.8, ease }}
+        >
+          <Image
+            src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            alt="Volunteers helping their community"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink-dark/90 via-ink-dark/40 to-ink-dark/10" />
         <motion.svg
           aria-hidden="true"
@@ -58,7 +68,7 @@ export default function Hero() {
           <div>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.5, ease }}
               className="inline-block bg-accent-sun px-3 py-1.5 mb-6 text-xs font-bold uppercase tracking-[0.2em] text-ink-dark"
             >
@@ -70,7 +80,7 @@ export default function Hero() {
                 <motion.span
                   className="block"
                   initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
+                  animate={ready ? { y: 0 } : undefined}
                   transition={{ duration: 0.9, ease }}
                 >
                   Your heart can{" "}
@@ -80,7 +90,7 @@ export default function Hero() {
                 <motion.span
                   className="block text-accent-sun"
                   initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
+                  animate={ready ? { y: 0 } : undefined}
                   transition={{ duration: 0.9, ease, delay: 0.12 }}
                 >
                   change lives.
@@ -90,7 +100,7 @@ export default function Hero() {
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.7, delay: 0.5, ease }}
               className="text-base md:text-lg text-white/90 mb-8 max-w-xl"
             >
@@ -100,7 +110,7 @@ export default function Hero() {
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.7, delay: 0.65, ease }}
               className="flex flex-wrap gap-4"
             >
@@ -122,7 +132,7 @@ export default function Hero() {
           {/* Carte de cause : à plat, ombre dure, sans verre dépoli */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.8, delay: 0.5, ease }}
             className="relative hidden lg:block"
           >
@@ -137,7 +147,7 @@ export default function Hero() {
               <div className="h-3 bg-surface-muted overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={{ width: "65%" }}
+                  animate={ready ? { width: "65%" } : undefined}
                   transition={{ duration: 1.5, delay: 0.9, ease }}
                   className="h-full bg-accent-violet"
                 />
@@ -146,7 +156,7 @@ export default function Hero() {
             <div className="mt-8 flex items-center gap-4">
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
+                animate={ready ? { opacity: 1, scale: 1 } : undefined}
                 transition={{ duration: 0.5, delay: 1.2 }}
                 className="bg-accent-cyan text-white px-4 py-2 rounded-md font-display font-extrabold text-xl"
               >
@@ -162,7 +172,7 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6, delay: 0.85 }}
           className="mt-14 flex flex-wrap gap-3"
         >

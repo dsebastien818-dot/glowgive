@@ -122,3 +122,15 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Sécurité : si le JavaScript ne démarre pas, le rideau d'intro s'efface seul */
+.gg-intro {
+  animation: gg-intro-fallback 0.01s 7s forwards;
+}
+@keyframes gg-intro-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
