@@ -74,7 +74,6 @@ export default function AdminPage() {
       if (res.ok) {
         const data = await res.json();
         setMessages(data.messages);
-        // Update local state to mark as read
         setConversations((prev) =>
           prev.map((c) => (c.id === conv.id ? { ...c, unread: false } : c))
         );
@@ -82,6 +81,12 @@ export default function AdminPage() {
     } catch {
       setError("Failed to load messages");
     }
+  };
+
+  const goBack = () => {
+    setSelected(null);
+    setMessages([]);
+    setReply("");
   };
 
   const sendReply = async (e: React.FormEvent) => {
@@ -185,9 +190,13 @@ export default function AdminPage() {
 
   // Dashboard
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white flex">
+    <div className="min-h-screen bg-[#0a0a0f] text-white flex flex-col md:flex-row">
       {/* Sidebar - Conversations list */}
-      <div className="w-80 border-r border-white/10 flex flex-col">
+      <div
+        className={`${
+          selected ? "hidden md:flex" : "flex"
+        } w-full md:w-80 border-r border-white/10 flex-col h-screen md:h-auto`}
+      >
         <div className="p-4 border-b border-white/10">
           <h1 className="text-xl font-bold">
             <span className="text-white">Glow</span>
@@ -240,7 +249,11 @@ export default function AdminPage() {
       </div>
 
       {/* Main - Conversation view */}
-      <div className="flex-1 flex flex-col">
+      <div
+        className={`${
+          selected ? "flex" : "hidden md:flex"
+        } flex-1 flex-col h-screen md:h-auto`}
+      >
         <AnimatePresence mode="wait">
           {selected ? (
             <motion.div
@@ -251,20 +264,44 @@ export default function AdminPage() {
               className="flex-1 flex flex-col"
             >
               {/* Header */}
-              <div className="p-4 border-b border-white/10 flex items-center justify-between">
-                <div>
-                  <h2 className="font-semibold">{selected.name}</h2>
-                  <p className="text-sm text-white/50">{selected.email}</p>
+              <div className="p-4 border-b border-white/10 flex items-center gap-3">
+                {/* Back button (mobile) */}
+                <button
+                  onClick={goBack}
+                  className="md:hidden p-2 -ml-2 hover:bg-white/10 rounded-lg transition-colors"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+                <div className="flex-1 min-w-0">
+                  <h2 className="font-semibold truncate">{selected.name}</h2>
+                  <p className="text-sm text-white/50 truncate">{selected.email}</p>
                 </div>
                 <button
                   onClick={toggleStatus}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex-shrink-0 ${
                     selected.status === "open"
                       ? "bg-green-500/20 text-green-400 hover:bg-green-500/30"
                       : "bg-white/10 text-white/50 hover:bg-white/20"
                   }`}
                 >
-                  {selected.status === "open" ? "Mark Closed" : "Reopen"}
+                  <span className="hidden sm:inline">
+                    {selected.status === "open" ? "Mark Closed" : "Reopen"}
+                  </span>
+                  <span className="sm:hidden">
+                    {selected.status === "open" ? "Close" : "Open"}
+                  </span>
                 </button>
               </div>
 
@@ -273,18 +310,18 @@ export default function AdminPage() {
                 {messages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`max-w-[80%] ${
+                    className={`max-w-[85%] md:max-w-[70%] ${
                       msg.sender === "admin" ? "ml-auto" : ""
                     }`}
                   >
                     <div
-                      className={`p-4 rounded-2xl ${
+                      className={`p-3 md:p-4 rounded-2xl ${
                         msg.sender === "admin"
                           ? "bg-gradient-to-r from-cyan-500/20 to-violet-500/20 border border-cyan-500/20"
                           : "bg-white/5 border border-white/10"
                       }`}
                     >
-                      <p className="whitespace-pre-wrap">{msg.content}</p>
+                      <p className="whitespace-pre-wrap text-sm md:text-base">{msg.content}</p>
                     </div>
                     <p className="text-xs text-white/30 mt-1 px-2">
                       {msg.sender === "admin" ? "You" : selected.name} •{" "}
@@ -297,20 +334,20 @@ export default function AdminPage() {
               {/* Reply form */}
               <form
                 onSubmit={sendReply}
-                className="p-4 border-t border-white/10"
+                className="p-3 md:p-4 border-t border-white/10"
               >
-                <div className="flex gap-3">
+                <div className="flex gap-2 md:gap-3">
                   <textarea
                     value={reply}
                     onChange={(e) => setReply(e.target.value)}
                     placeholder="Type your reply..."
-                    rows={3}
-                    className="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/30 focus:outline-none focus:border-cyan-500/50 resize-none"
+                    rows={2}
+                    className="flex-1 px-3 md:px-4 py-2 md:py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/30 focus:outline-none focus:border-cyan-500/50 resize-none text-sm md:text-base"
                   />
                   <button
                     type="submit"
                     disabled={sending || !reply.trim()}
-                    className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-xl text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed self-end"
+                    className="px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-xl text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed self-end"
                   >
                     {sending ? "..." : "Send"}
                   </button>
@@ -345,7 +382,7 @@ export default function AdminPage() {
       </div>
 
       {error && (
-        <div className="fixed bottom-4 right-4 px-4 py-2 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400">
+        <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-auto px-4 py-2 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400 text-sm">
           {error}
           <button onClick={() => setError("")} className="ml-2">
             ×
