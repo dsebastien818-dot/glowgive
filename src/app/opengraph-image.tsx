@@ -16,43 +16,107 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0891b2 0%, #6d28d9 100%)",
+          background: "#0a0a0f",
           fontFamily: "system-ui, sans-serif",
+          position: "relative",
+          overflow: "hidden",
         }}
       >
-        <svg
-          width="120"
-          height="120"
-          viewBox="0 0 32 32"
-          style={{ marginBottom: 30 }}
-        >
-          <path
-            fill="white"
-            d="M16 28.8C5.6 20.4 2 15.2 2 10.4c0-4.4 3.2-7.6 7.2-7.6 2.4 0 4.8 1.2 6.8 3.6 2-2.4 4.4-3.6 6.8-3.6 4 0 7.2 3.2 7.2 7.6 0 4.8-3.6 10-14 18.4z"
-          />
-        </svg>
-        <h1
+        {/* Glow effects */}
+        <div
           style={{
-            fontSize: 72,
-            fontWeight: 700,
-            color: "white",
-            margin: 0,
-            marginBottom: 20,
-            textShadow: "0 4px 20px rgba(0,0,0,0.2)",
+            position: "absolute",
+            width: 500,
+            height: 500,
+            borderRadius: "50%",
+            background: "#06b6d4",
+            filter: "blur(150px)",
+            opacity: 0.4,
+            top: -150,
+            left: -100,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            width: 500,
+            height: 500,
+            borderRadius: "50%",
+            background: "#8b5cf6",
+            filter: "blur(150px)",
+            opacity: 0.4,
+            bottom: -150,
+            right: -100,
+          }}
+        />
+
+        {/* Content */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            zIndex: 10,
           }}
         >
-          GlowGive
-        </h1>
+          <h1
+            style={{
+              fontSize: 80,
+              fontWeight: 800,
+              margin: 0,
+              marginBottom: 24,
+              display: "flex",
+            }}
+          >
+            <span style={{ color: "#f0f0f5" }}>Glow</span>
+            <span
+              style={{
+                background: "linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899)",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              Give
+            </span>
+          </h1>
+          <p
+            style={{
+              fontSize: 36,
+              color: "rgba(255,255,255,0.8)",
+              margin: 0,
+              marginBottom: 40,
+              textAlign: "center",
+              maxWidth: 800,
+            }}
+          >
+            Your donation could save a life
+          </p>
+          <div
+            style={{
+              display: "flex",
+              padding: "16px 48px",
+              background: "linear-gradient(135deg, #06b6d4, #8b5cf6)",
+              borderRadius: 50,
+              fontSize: 24,
+              fontWeight: 700,
+              color: "white",
+            }}
+          >
+            Donate Now 💜
+          </div>
+        </div>
+
+        {/* URL */}
         <p
           style={{
-            fontSize: 32,
-            color: "rgba(255,255,255,0.95)",
+            position: "absolute",
+            bottom: 30,
+            fontSize: 20,
+            color: "rgba(255,255,255,0.5)",
             margin: 0,
-            textAlign: "center",
-            maxWidth: 800,
           }}
         >
-          Support verified causes. 98% goes directly to those in need.
+          glowgivehelp.org
         </p>
       </div>
     ),

@@ -6,27 +6,13 @@ export const runtime = "nodejs";
 function checkAuth(req: Request) {
   const auth = req.headers.get("authorization");
   const password = process.env.ADMIN_PASSWORD;
-
-  // Debug temporaire
-  console.log("[admin] ADMIN_PASSWORD defined:", !!password);
-  console.log("[admin] Auth header:", auth ? "present" : "missing");
-
-  if (!password) {
-    console.log("[admin] ERROR: ADMIN_PASSWORD not set in environment");
-    return false;
-  }
-  if (auth !== `Bearer ${password}`) {
-    console.log("[admin] ERROR: Password mismatch");
+  if (!password || auth !== `Bearer ${password}`) {
     return false;
   }
   return true;
 }
 
 export async function GET(req: Request) {
-  const password = process.env.ADMIN_PASSWORD;
-  if (!password) {
-    return NextResponse.json({ error: "ADMIN_PASSWORD not configured on server" }, { status: 500 });
-  }
   if (!checkAuth(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
